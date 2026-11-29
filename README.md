@@ -38,103 +38,90 @@ src/components/sites/happ-promo/  # компоненты сайта + site.css (
 public/sites/happ-promo/          # favicon, og.png, apple-touch-icon
 docs/research/happ-promo/         # бриф страницы, карта маршрутов, верификация
 scripts/                          # вспомогательные скрипты (retheme, CDP-проверки)
+install.sh                        # деплой готового билда на сервер (без сборки)
+deploy/                           # готовый билд, коммитится в GitHub
 ```
 
-## Портирование на сервер через GitHub
+## Деплой: сборка на ноутбуке → GitHub → сервер без сборки
 
-Схема: локальная машина → push в GitHub → clone на сервере → сборка →
-standalone-сервер за pm2 → nginx с доменом и HTTPS.
+Схема: проект собирается **один раз на ноутбуке**, готовый билд копируется в
+отдельную папку `deploy/` (~30 МБ: сервер + traced-зависимости + static +
+public) и коммитится в GitHub вместе с исходниками. `.next/` при этом целиком
+игнорируется git и в коммит не попадает. Сервер **ничего не собирает** —
+`install.sh` ставит окружение и запускает уже собранное.
 
-### 1. Опубликуйте репозиторий (локальная машина)
+### 1. Сборка на ноутбуке (Windows)
+
+```bat
+npm ci
+npm run check
+xcopy /E /I /Y .next\static .next\standalone\.next\static
+xcopy /E /I /Y public .next\standalone\public
+robocopy .next\standalone deploy /MIR /NFL /NDL /NJH /NJS
+```
+
+`npm run check` = lint + typecheck + build; два `xcopy` докладывает статику и
+public внутрь standalone; `robocopy /MIR` зеркалит всё в `deploy/` (удаляя
+устаревшие файлы прошлых сборок). Коды возврата robocopy 0–7 = успех, 8+ =
+ошибка. После этого `deploy/` — самодостаточный билд для сервера.
+
+Локальная проверка готового bundle (без `npm run start`):
+
+```bat
+set PORT=3001
+node deploy\server.js
+```
+
+→ http://localhost:3001 должен отдать главную, `/skachat/`, favicon и шрифты.
+
+### 2. Push в GitHub (вместе с билдом)
 
 Создайте пустой репозиторий на GitHub (без README/LICENSE), затем:
 
-```bash
+```bat
 git add .
-git commit -m "feat: сайт happ.lyagushkas (клон гайда Happ + кастомизация)"
+git commit -m "feat: сайт happ.lyagushkas + готовый билд для деплоя"
 git remote add origin git@github.com:USER/REPO.git
 git push -u origin master
 ```
 
-`.next/`, `node_modules/` и служебные файлы уже в `.gitignore` — в репозиторий
-уезжает только исходный код и ассеты.
+`.gitignore` настроен так, что **коммитится только `deploy/`** (включая его
+node_modules), а `.next/` целиком, корневой `node_modules/` и прочий мусор —
+нет: `git status` не показывает `.next` вообще.
+Билд занимает ~30 МБ / ~1600 файлов; каждая пересборка добавляет новые блобы в
+историю git — если репозиторий распухнет, чистите историю или выносите билд в
+GitHub Releases.
 
-### 2. Подготовьте сервер (Ubuntu/Debian)
+### 3. Сервер: клон + один скрипт
 
-```bash
-curl -fsSL https://deb.nodesource.com/setup_24.x | sudo -E bash -
-sudo apt-get install -y nodejs git nginx
-node -v   # должно быть v24.x
-```
-
-### 3. Клонируйте и соберите
+Ubuntu/Debian, пользователь с sudo (или root):
 
 ```bash
-sudo mkdir -p /var/www && sudo chown $USER /var/www
 git clone https://github.com/USER/REPO.git /var/www/lyagushkas
 cd /var/www/lyagushkas
-npm ci
-npm run build
+bash install.sh example.com     # домен необязателен
 ```
 
-> Сборка скачивает шрифты Google Fonts (`next/font/google`) — на сервере во
-> время `npm run build` нужен доступ в интернет.
+`install.sh` (идемпотентен, повторный запуск = обновление):
 
-### 4. Запустите standalone-сервер
+1. проверяет, что готовый билд на месте (иначе подскажет собрать на ноутбуке);
+2. ставит Node.js 24 (NodeSource), если его нет или версия ниже;
+3. ставит pm2, запускает `deploy/server.js` на `0.0.0.0:3000`,
+   делает `pm2 save` + `pm2 startup` (автозапуск после ребута);
+4. ставит nginx и пишет reverse-proxy `:80 → :3000`
+   (`sites-available/lyagushkas` или `conf.d/lyagushkas.conf`);
+   без домена `server_name _` — сайт доступен по IP;
+5. открывает 80/443 в ufw, если firewall активен;
+6. healthcheck: `curl` главной и `/skachat/` через приложение и через nginx.
 
-`next build` кладёт автономный сервер в `.next/standalone/`; статику и public
-нужно доложить рядом:
+HTTPS после покупки домена (A-запись на IP сервера):
 
 ```bash
-cp -r .next/static .next/standalone/.next/static
-cp -r public .next/standalone/public
-HOSTNAME=0.0.0.0 PORT=3000 node .next/standalone/server.js
-```
-
-Проверка: `curl -I http://127.0.0.1:3000/` → `200`. Остановите (`Ctrl+C`) и
-переходите к pm2.
-
-### 5. Демонизируйте через pm2
-
-```bash
-sudo npm install -g pm2
-cd /var/www/lyagushkas
-HOSTNAME=0.0.0.0 PORT=3000 pm2 start .next/standalone/server.js --name lyagushkas
-pm2 save
-pm2 startup   # выполните команду, которую он напечатает (автозапуск после ребута)
-```
-
-### 6. nginx: домен и HTTPS
-
-`/etc/nginx/sites-available/lyagushkas`:
-
-```nginx
-server {
-    listen 80;
-    server_name example.com www.example.com;
-
-    location / {
-        proxy_pass http://127.0.0.1:3000;
-        proxy_http_version 1.1;
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto $scheme;
-    }
-}
-```
-
-```bash
-sudo ln -s /etc/nginx/sites-available/lyagushkas /etc/nginx/sites-enabled/
-sudo nginx -t && sudo systemctl reload nginx
 sudo apt-get install -y certbot python3-certbot-nginx
-sudo certbot --nginx -d example.com -d www.example.com   # HTTPS + автопродление
+sudo certbot --nginx -d example.com
 ```
 
-Замените `example.com` на ваш домен; A-запись домена должна указывать на IP
-сервера.
-
-### 7. Пропишите домен в SEO-метаданных
+### 4. Пропишите домен в SEO-метаданных
 
 Навигация домен-независима, но метаданные пока содержат `happ.promo`. После
 покупки домена замените его в:
@@ -145,24 +132,43 @@ sudo certbot --nginx -d example.com -d www.example.com   # HTTPS + автопр�
 - `src/components/sites/happ-promo/structured-data.json` — `url`, `@id`,
   `logo`, пункты хлебных крошек.
 
-Затем пересоберите и перезапустите (шаг 8).
+Затем пересоберите на ноутбуке и выкатите (шаг 5).
 
-### 8. Обновление сайта после правок
+### 5. Обновление сайта после правок
 
-Локально: `git add . && git commit -m "…" && git push`. На сервере:
+На ноутбуке:
+
+```bat
+npm run check
+xcopy /E /I /Y .next\static .next\standalone\.next\static
+xcopy /E /I /Y public .next\standalone\public
+robocopy .next\standalone deploy /MIR /NFL /NDL /NJH /NJS
+git add . && git commit -m "…" && git push
+```
+
+На сервере:
 
 ```bash
 cd /var/www/lyagushkas
-git pull && npm ci && npm run build
-cp -r .next/static .next/standalone/.next/static
-cp -r public .next/standalone/public
-pm2 restart lyagushkas
+git pull && pm2 restart lyagushkas
 ```
+
+(или `bash install.sh example.com` — скрипт сам перезапустит приложение и
+обновит конфиг nginx).
+
+### Совместимость билда Windows → Linux
+
+В билде (`deploy/`) нет нативных swc-бинарников (Next 16 не тащит их в
+runtime-трейс), а sharp собран под win32, но не используется: в проекте нет
+`next/image`. Поэтому билд, собранный на Windows, работает на Linux-сервере
+без пересборки. Для Alpine/musl используйте Debian/Ubuntu-сервер: скрипт
+рассчитан на apt.
 
 ## Альтернатива: Docker
 
 В репозитории есть multi-stage `Dockerfile` (Node 24, standalone) и
-`docker-compose.yml`:
+`docker-compose.yml`. Это альтернатива основной схеме: образ собирает проект
+сам (внутри Docker), готовый билд из репозитория не используется.
 
 ```bash
 docker compose up app --build -d   # приложение на порту 3000
@@ -171,7 +177,8 @@ docker build -t lyagushkas .
 docker run -d --name lyagushkas -p 3000:3000 --restart unless-stopped lyagushkas
 ```
 
-nginx из шага 6 проксирует на контейнер так же, как на pm2-процесс.
+nginx из `install.sh` проксирует на контейнер так же, как на pm2-процесс
+(при совпадении порта 3000).
 
 ## Полезные команды
 

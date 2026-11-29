@@ -1,13 +1,14 @@
 # Dependencies
-node_modules/
+/node_modules/
 .pnp
 .pnp.js
 
 # Build
-.next/
-out/
-build/
-dist/
+# .next/ игнорируется целиком; готовый билд для деплоя лежит в deploy/ (коммитится)
+/.next/
+/out/
+/build/
+/dist/
 
 # Environment
 .env

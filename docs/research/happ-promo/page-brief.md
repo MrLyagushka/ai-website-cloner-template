@@ -180,5 +180,15 @@ JSON-LD) — заменить на будущий домен при деплое
   лейбл CTA «Подписка» теперь с ≤640px (было ≤440px). CDP-замеры 320–900px:
   пересечений нет (запас ≥12px), скриншоты states/08-logo-390/1440.
 - README.md переписан под проект: инструкция портирования на сервер через
-  GitHub (push → clone → npm ci/build → standalone + pm2 → nginx + certbot),
-  замена SEO-домена, обновление, Docker-альтернатива.
+  GitHub, замена SEO-домена, обновление, Docker-альтернатива.
+- Деплой без сборки на сервере (2026-11-29): билд собирается на ноуте
+  (`npm run check` + xcopy static/public внутрь `.next/standalone/`), затем
+  `robocopy /MIR` зеркалит его в **deploy/** — отдельную от .next папку, которая
+  и коммитится в GitHub (~30 МБ, 1680 файлов). Причина переноса: Олег чуть не
+  закоммитил .next целиком. .gitignore: `/.next/`, `/node_modules/`,
+  `/out/ /build/ /dist/` заякорены на корень (глобальные `dist/`/`node_modules/`
+  прятали бы deploy/node_modules/next/dist). `install.sh` в корне: проверка
+  deploy/ → Node 24 → pm2 + startup → nginx :80→:3000 → ufw → healthcheck;
+  идемпотентен, домен опционален. Bundle проверен запуском `node deploy/server.js`
+  на :3001 (главная, /skachat/, favicon, шрифт — 200). Win→Linux совместим:
+  нативных swc в трейсе нет, sharp(win32) не используется (next/image нет).

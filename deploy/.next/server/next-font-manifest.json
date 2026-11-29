@@ -1,0 +1,25 @@
+{
+  "app": {
+    "[project]/src/app/[...slug]/page": [
+      "static/media/e0d4ce99e5a5209f-s.p.1jwcpm6w583_v.woff2",
+      "static/media/e93dad723b20f1c1-s.p.3psl0_mnhzy2y.woff2",
+      "static/media/276a8f4fe816cb6b-s.p.2v2sz4qlut9s1.woff2",
+      "static/media/82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2"
+    ],
+    "[project]/src/app/_not-found/page": [
+      "static/media/e0d4ce99e5a5209f-s.p.1jwcpm6w583_v.woff2",
+      "static/media/e93dad723b20f1c1-s.p.3psl0_mnhzy2y.woff2",
+      "static/media/276a8f4fe816cb6b-s.p.2v2sz4qlut9s1.woff2",
+      "static/media/82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2"
+    ],
+    "[project]/src/app/page": [
+      "static/media/e0d4ce99e5a5209f-s.p.1jwcpm6w583_v.woff2",
+      "static/media/e93dad723b20f1c1-s.p.3psl0_mnhzy2y.woff2",
+      "static/media/276a8f4fe816cb6b-s.p.2v2sz4qlut9s1.woff2",
+      "static/media/82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2"
+    ]
+  },
+  "appUsingSizeAdjust": true,
+  "pages": {},
+  "pagesUsingSizeAdjust": false
+}
