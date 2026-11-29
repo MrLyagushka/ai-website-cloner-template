@@ -63,8 +63,13 @@ scripts/            # Asset download scripts
 .claude/
   commands/
     clone-website.md # Thin Claude Code invocation bridge
+.qwen/
+  skills/
+    clone-website/
+      SKILL.md      # Thin Qwen Code invocation bridge
 ```
 
 ## Agent Workflow
 - Edit `.agents/skills/clone-website/` for cloning-workflow changes. It is the canonical skill used by Codex, Cursor, and OpenCode.
 - Keep `.claude/commands/clone-website.md` as a thin Claude Code bridge to the canonical skill; do not duplicate the workflow there.
+- Keep `.qwen/skills/clone-website/SKILL.md` as a thin Qwen Code bridge to the canonical skill; do not duplicate the workflow there.

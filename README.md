@@ -1,164 +1,193 @@
-<div align="center">
+# happ.lyagushkas — сайт на Next.js
 
-# AI Website Cloner Template
+Локальная версия гайда «Как скачать Happ на iPhone в России» (клон страницы
+happ.promo/kak-skachat-happ-na-iphone/), кастомизированная под сервис Lyagushka:
+салатово-зелёная тема, бренд `happ.lyagushkas`, «ссылка на подписку» вместо
+«ключа», тариф «от 129 р/мес», проба 14 дней.
 
-### Clone any website with one command
+Вся внутренняя навигация — относительные ссылки (`/skachat/`, `/klyuch/`, …),
+поэтому сайт работает на localhost и на любом домене без правок кода. Разделы,
+которые ещё не перенесены, обслуживает catch-all заглушка
+`src/app/[...slug]/page.tsx` (фирменная шапка/подвал + «раздел ещё не перенесён»).
 
-Give your AI coding agent a URL and watch it recreate the website as a clean Next.js app.
+## Стек и требования
 
-**Best results with [Claude Code](https://docs.anthropic.com/en/docs/claude-code) + Opus 5.5. Also supports Codex, Cursor, and OpenCode.**
+- **Node.js ≥ 24** (`.nvmrc` = 24), npm
+- Next.js 16 (App Router, Turbopack), React 19, TypeScript strict, Tailwind CSS v4
+- `output: "standalone"` в `next.config.ts` — сборка даёт автономный сервер
+- `trailingSlash: true` — URL со слэшем на конце, как в источнике
 
-[![Use this template](https://img.shields.io/badge/Use_this_template-Create_your_copy-2ea44f?style=for-the-badge&logo=github&logoColor=white)](https://github.com/JCodesMore/ai-website-cloner-template/generate) [![Discord](https://img.shields.io/badge/Join_the_community-Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/hrTSX5yTpB)
-
-[Quick Start](#quick-start) · [Watch Demo](#demo) · [Supported Platforms](#supported-platforms)
-
-<a href="https://github.com/JCodesMore/ai-website-cloner-template/blob/master/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License" /></a> <a href="https://github.com/JCodesMore/ai-website-cloner-template"><img src="https://img.shields.io/github/stars/JCodesMore/ai-website-cloner-template?style=flat" alt="Stars" /></a> <img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/JCodesMore/ai-website-cloner-template/badges/token-badge.json" alt="tokens" />
-
-  <a href="https://trendshift.io/repositories/24302?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-24302" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/24302" alt="JCodesMore%2Fai-website-cloner-template | Trendshift" width="250" height="55" /></a> <a href="https://www.star-history.com/jcodesmore/ai-website-cloner-template/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/badge?repo=JCodesMore/ai-website-cloner-template&amp;theme=dark" /><source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/badge?repo=JCodesMore/ai-website-cloner-template" /><img alt="Star History Global Rank" src="https://api.star-history.com/badge?repo=JCodesMore/ai-website-cloner-template" width="216" height="55" /></picture></a>
-
-<br />
-<sub><strong>SPONSORED BY</strong></sub>
-<br /><br />
-<a href="https://www.swiftproxy.net/?ref=JCodesMore"><img src="docs/assets/sponsors/swiftproxy-banner.webp" alt="Swiftproxy residential proxies for inspecting websites from 195+ locations" width="680" /></a>
-<br />
-<sub>Inspect and compare websites from any region with rotating or static residential IPs in 195+ locations, over HTTP(S) and SOCKS5. Free testing, plus 10% off with code <code>PROXY90</code>. <a href="https://www.swiftproxy.net/?ref=JCodesMore">Try&nbsp;Swiftproxy&nbsp;→</a></sub>
-
-</div>
-
----
-
-## Demo
-
-[![Watch the demo](docs/design-references/comparison.png)](https://youtu.be/O669pVZ_qr0)
-
-> Click the image above to watch the full demo on YouTube.
-
-## Quick Start
-
-### 1. Set up your project
-
-**Recommended: ask your agent.** Paste this into Codex, Claude Code, or your coding agent:
-
-```text
-Set up https://github.com/JCodesMore/ai-website-cloner-template
-as a standalone project in a new folder on my computer.
-Ask me where to put it. Clone the repository, remove its origin remote,
-install dependencies, and run npm run check. Leave it ready for me
-to clone a website.
-```
-
-**Or create your own GitHub repository:**
-
-[![Use this template](https://img.shields.io/badge/Use_this_template-Create_your_copy-2ea44f?style=for-the-badge&logo=github&logoColor=white)](https://github.com/JCodesMore/ai-website-cloner-template/generate)
-
-Give it a name and click **Create repository**. Then give your agent the new repository's link and ask it to clone it onto your computer, install dependencies, and run `npm run check`.
-
-### 2. Clone a website
-
-Open the project in your agent with browser access enabled. In Claude Code or Cursor, run:
-
-```text
-/clone-website https://example.com
-```
-
-Replace the URL with the website you want to recreate. Once it's built, ask your agent for any changes you want.
-
-## Supported Platforms
-
-| Agent                                                         | Status                     |
-| ------------------------------------------------------------- | -------------------------- |
-| [Claude Code](https://docs.anthropic.com/en/docs/claude-code) | **Recommended** — Opus 5.5 |
-| [Codex CLI](https://github.com/openai/codex)                  | Supported                  |
-| [OpenCode](https://opencode.ai/)                              | Supported                  |
-| [Cursor](https://cursor.com/)                                 | Supported                  |
-
-## Prerequisites
-
-- [Node.js](https://nodejs.org/) 24+
-- An AI coding agent (see [Supported Platforms](#supported-platforms))
-
-## Tech Stack
-
-- **Next.js 16** — App Router, React 19, TypeScript strict
-- **shadcn/ui** — Base UI primitives + Tailwind CSS v4
-- **Tailwind CSS v4** — oklch design tokens
-- **Lucide React** — default icons (replaced by extracted SVGs during cloning)
-
-## How It Works
-
-The `/clone-website` skill follows four steps:
-
-1. **Map** — map source URLs to local routes and preserve existing work.
-2. **Observe** — inspect desktop/mobile pages, extract real assets and fonts, and exercise alternate states.
-3. **Build** — implement editable components and working interactions; delegate independent sections when useful.
-4. **Compare** — review source and local pages at matched sizes/states, repair visible differences, and run the production check.
-
-Framer pages and animated sites have focused inspection guidance for responsive variants, media, sticky scenes, and scroll/time-driven motion. Direct HTTP or asset tools handle extraction where practical; browser comparisons establish appearance and behavior. Deliverables include route mappings, run instructions, comparison screenshots, and any remaining gaps.
-
-## Use Cases
-
-- **Platform migration** — rebuild a site you own from WordPress/Webflow/Squarespace into a modern Next.js codebase
-- **Lost source code** — your site is live but the repo is gone, the developer left, or the stack is legacy. Get the code back in a modern format
-- **Learning** — deconstruct how production sites achieve specific layouts, animations, and responsive behavior by working with real code
-
-## Not Intended For
-
-- **Phishing or impersonation** — this project must not be used for deceptive purposes, impersonation, or any activity that breaks the law.
-- **Passing off someone's design as your own** — logos, brand assets, and original copy belong to their owners.
-- **Violating terms of service** — some sites explicitly prohibit scraping or reproduction. Check first.
-
-## Project Structure
-
-```
-src/
-  app/              # Next.js routes
-  components/       # React components
-    ui/             # shadcn/ui primitives
-    sites/<site>/   # Source-specific components and extracted SVGs
-  lib/utils.ts      # cn() utility
-  types/            # TypeScript interfaces
-  hooks/            # Custom React hooks
-public/
-  sites/<site>/     # Source-specific images, fonts, videos, and other assets
-docs/
-  research/<site>/  # Page brief, asset map, and inspection evidence
-  design-references/ # Screenshots
-.agents/skills/
-  clone-website/    # Canonical skill and inspection reference
-.claude/commands/
-  clone-website.md  # Thin Claude Code bridge
-AGENTS.md           # Agent instructions (single source of truth)
-CLAUDE.md           # Claude Code config (imports AGENTS.md)
-```
-
-## Commands
+## Локальный запуск
 
 ```bash
-npm run dev    # Start dev server
-npm run build  # Production build
-npm run lint   # ESLint check
-npm run typecheck # TypeScript check
-npm run check  # Run lint + typecheck + build
+npm ci          # установка зависимостей по lockfile
+npm run dev     # дев-сервер: http://localhost:3000
+npm run check   # lint + typecheck + production-сборка
 ```
 
-### If using docker
+Production-превью локально: `npm run build`, затем `npm run start`
+(с standalone-конфигом Next выдаёт предупреждение — для сервера используйте
+вариант с `server.js` ниже).
+
+## Структура
+
+```
+src/app/page.tsx                  # главная (клон гайда)
+src/app/[...slug]/page.tsx        # заглушки остальных разделов
+src/components/sites/happ-promo/  # компоненты сайта + site.css (палитра, порт стилей)
+public/sites/happ-promo/          # favicon, og.png, apple-touch-icon
+docs/research/happ-promo/         # бриф страницы, карта маршрутов, верификация
+scripts/                          # вспомогательные скрипты (retheme, CDP-проверки)
+```
+
+## Портирование на сервер через GitHub
+
+Схема: локальная машина → push в GitHub → clone на сервере → сборка →
+standalone-сервер за pm2 → nginx с доменом и HTTPS.
+
+### 1. Опубликуйте репозиторий (локальная машина)
+
+Создайте пустой репозиторий на GitHub (без README/LICENSE), затем:
 
 ```bash
-docker compose up app --build # build and run the app
-docker compose up dev --build # run the app in dev mode on port 3001
+git add .
+git commit -m "feat: сайт happ.lyagushkas (клон гайда Happ + кастомизация)"
+git remote add origin git@github.com:USER/REPO.git
+git push -u origin master
 ```
 
-## Agent Support
+`.next/`, `node_modules/` и служебные файлы уже в `.gitignore` — в репозиторий
+уезжает только исходный код и ассеты.
 
-The project keeps one portable Agent Skill at `.agents/skills/clone-website/`. Codex, Cursor, and OpenCode read it directly. Claude Code uses the small command bridge at `.claude/commands/clone-website.md` so `/clone-website` and its arguments continue to work without exposing a duplicate skill to the other agents.
+### 2. Подготовьте сервер (Ubuntu/Debian)
 
-## Star History
+```bash
+curl -fsSL https://deb.nodesource.com/setup_24.x | sudo -E bash -
+sudo apt-get install -y nodejs git nginx
+node -v   # должно быть v24.x
+```
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/JCodesMore/ai-website-cloner-template/charts/star-history-dark.svg" />
-  <img alt="Star History Chart" src="https://raw.githubusercontent.com/JCodesMore/ai-website-cloner-template/charts/star-history.svg" />
-</picture>
+### 3. Клонируйте и соберите
 
-## License
+```bash
+sudo mkdir -p /var/www && sudo chown $USER /var/www
+git clone https://github.com/USER/REPO.git /var/www/lyagushkas
+cd /var/www/lyagushkas
+npm ci
+npm run build
+```
 
-MIT
+> Сборка скачивает шрифты Google Fonts (`next/font/google`) — на сервере во
+> время `npm run build` нужен доступ в интернет.
+
+### 4. Запустите standalone-сервер
+
+`next build` кладёт автономный сервер в `.next/standalone/`; статику и public
+нужно доложить рядом:
+
+```bash
+cp -r .next/static .next/standalone/.next/static
+cp -r public .next/standalone/public
+HOSTNAME=0.0.0.0 PORT=3000 node .next/standalone/server.js
+```
+
+Проверка: `curl -I http://127.0.0.1:3000/` → `200`. Остановите (`Ctrl+C`) и
+переходите к pm2.
+
+### 5. Демонизируйте через pm2
+
+```bash
+sudo npm install -g pm2
+cd /var/www/lyagushkas
+HOSTNAME=0.0.0.0 PORT=3000 pm2 start .next/standalone/server.js --name lyagushkas
+pm2 save
+pm2 startup   # выполните команду, которую он напечатает (автозапуск после ребута)
+```
+
+### 6. nginx: домен и HTTPS
+
+`/etc/nginx/sites-available/lyagushkas`:
+
+```nginx
+server {
+    listen 80;
+    server_name example.com www.example.com;
+
+    location / {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}
+```
+
+```bash
+sudo ln -s /etc/nginx/sites-available/lyagushkas /etc/nginx/sites-enabled/
+sudo nginx -t && sudo systemctl reload nginx
+sudo apt-get install -y certbot python3-certbot-nginx
+sudo certbot --nginx -d example.com -d www.example.com   # HTTPS + автопродление
+```
+
+Замените `example.com` на ваш домен; A-запись домена должна указывать на IP
+сервера.
+
+### 7. Пропишите домен в SEO-метаданных
+
+Навигация домен-независима, но метаданные пока содержат `happ.promo`. После
+покупки домена замените его в:
+
+- `src/app/layout.tsx` — `title` (суффикс), `metadataBase`/`canonical`,
+  `openGraph.url`, `openGraph.siteName`, `images` (og-картинка лежит в
+  `public/sites/happ-promo/og.png`, т.е. `https://ВАШ-ДОМЕН/sites/happ-promo/og.png`);
+- `src/components/sites/happ-promo/structured-data.json` — `url`, `@id`,
+  `logo`, пункты хлебных крошек.
+
+Затем пересоберите и перезапустите (шаг 8).
+
+### 8. Обновление сайта после правок
+
+Локально: `git add . && git commit -m "…" && git push`. На сервере:
+
+```bash
+cd /var/www/lyagushkas
+git pull && npm ci && npm run build
+cp -r .next/static .next/standalone/.next/static
+cp -r public .next/standalone/public
+pm2 restart lyagushkas
+```
+
+## Альтернатива: Docker
+
+В репозитории есть multi-stage `Dockerfile` (Node 24, standalone) и
+`docker-compose.yml`:
+
+```bash
+docker compose up app --build -d   # приложение на порту 3000
+# или вручную:
+docker build -t lyagushkas .
+docker run -d --name lyagushkas -p 3000:3000 --restart unless-stopped lyagushkas
+```
+
+nginx из шага 6 проксирует на контейнер так же, как на pm2-процесс.
+
+## Полезные команды
+
+| Команда             | Назначение                          |
+| ------------------- | ----------------------------------- |
+| `npm run dev`       | дев-сервер с hot reload             |
+| `npm run build`     | production-сборка                   |
+| `npm run start`     | preview собранного приложения       |
+| `npm run lint`      | ESLint                              |
+| `npm run typecheck` | TypeScript strict                   |
+| `npm run check`     | lint + typecheck + build            |
+
+## Примечания
+
+- Внешние ссылки оставлены намеренно: поддержка `lk.happ.promo/support`,
+  официальный сайт приложения `happ.info`, App Store и справка Apple.
+- Маскот «Ключик» и ключ в логотипе — графика, а не термин «ключ подписки».
+- Доказательства верификации (скриншоты desktop/mobile, состояния интеракций) —
+  в `docs/design-references/happ-promo/`, бриф — в `docs/research/happ-promo/`.

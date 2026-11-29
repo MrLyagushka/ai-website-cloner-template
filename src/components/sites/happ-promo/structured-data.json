@@ -1,0 +1,188 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://happ.promo/#org",
+      "name": "Lyagushka",
+      "url": "https://happ.promo",
+      "logo": "https://happ.promo/favicon.svg",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer support",
+        "url": "https://lk.happ.promo/support",
+        "availableLanguage": "ru"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://happ.promo/#site",
+      "url": "https://happ.promo",
+      "name": "happ.promo",
+      "inLanguage": "ru-RU",
+      "publisher": {
+        "@id": "https://happ.promo/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Главная",
+          "item": "https://happ.promo/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Как скачать Happ на iPhone в России",
+          "item": "https://happ.promo/kak-skachat-happ-na-iphone/"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "Как скачать Happ на iPhone в России",
+      "description": "Пошаговая инструкция, как скачать Happ (хапп) на айфон в России: второй Apple ID другой страны или смена региона App Store, без оплаты и без потери iCloud.",
+      "inLanguage": "ru-RU",
+      "mainEntityOfPage": "https://happ.promo/kak-skachat-happ-na-iphone/",
+      "datePublished": "2026-11-07",
+      "dateModified": "2026-11-07",
+      "author": {
+        "@id": "https://happ.promo/#org"
+      },
+      "publisher": {
+        "@id": "https://happ.promo/#org"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "Как скачать Happ на iPhone в России",
+      "totalTime": "PT5M",
+      "inLanguage": "ru-RU",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "text": "Подготовьте почту, к которой ещё не привязан Apple ID, — например, новый ящик на Яндексе или Gmail."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "text": "На iPhone откройте Настройки → [ваше имя] → Медиаматериалы и покупки и нажмите «Выйти». Выходите только из App Store: iCloud, фото и контакты останутся."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "text": "Откройте App Store, найдите любое бесплатное приложение и нажмите «Загрузить». Когда App Store попросит войти, выберите «Создать новый Apple ID»."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "text": "Укажите страну — например, Казахстан, — новую почту, пароль и номер телефона. Подойдёт ваш российский номер: на него придёт код подтверждения."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 5,
+          "text": "На шаге оплаты выберите «Нет» — карта не нужна. Этот вариант появляется именно потому, что вы создаёте учётную запись при загрузке бесплатного приложения. Заполните адрес в выбранной стране."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 6,
+          "text": "Подтвердите почту кодом из письма. Теперь в App Store открыт магазин выбранной страны."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 7,
+          "text": "Найдите Happ — Proxy Utility, проверьте, что разработчик — Flyfrog LLC, и нажмите «Загрузить»."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 8,
+          "text": "Откройте App Store и коснитесь фото профиля в правом верхнем углу."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 9,
+          "text": "Коснитесь своего имени — откроются «Настройки учётной записи»."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 10,
+          "text": "Выберите «Страна/регион» → «Изменить страну или регион»."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 11,
+          "text": "Найдите страну через поиск — например, Казахстан — и выберите её."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 12,
+          "text": "Прочитайте условия и нажмите «Принять»."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 13,
+          "text": "В способе оплаты выберите «Нет». Если хотите привязать карту, учтите: страна банка, выпустившего карту, должна совпадать с выбранным регионом."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 14,
+          "text": "Заполните адрес для выставления счёта в выбранной стране: улица, город, индекс и телефон в формате этой страны. Apple не присылает на этот номер коды — это просто поле адреса."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 15,
+          "text": "Нажмите «Готово». Теперь в App Store открыт магазин выбранной страны — найдите Happ — Proxy Utility от Flyfrog LLC и установите."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Можно ли скачать Happ на айфон в России без смены региона?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Нет: в российском App Store Happ сейчас нет. Но регион основного аккаунта менять не обязательно — достаточно второго Apple ID только для App Store."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Нужна ли зарубежная карта?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Для второго Apple ID — нет: при создании через загрузку бесплатного приложения можно выбрать оплату «Нет». Для смены региона основного аккаунта Apple обычно просит способ оплаты новой страны."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Пропадут ли фото и iCloud?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Нет. Вы выходите только из App Store («Медиаматериалы и покупки»), iCloud остаётся на основном Apple ID."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Какую страну выбрать?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Любую, где Happ есть в App Store: по нашей проверке 7 ноября 2026 года это, например, Казахстан, Беларусь, Грузия, Узбекистан, Киргизия, Турция, ОАЭ, Германия и США. Удобнее страна, где App Store на русском, — Казахстан или Беларусь."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Как обновлять Happ потом?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Войдите в App Store вторым Apple ID, обновите Happ и при желании вернитесь в основной аккаунт."
+          }
+        }
+      ]
+    }
+  ]
+}
